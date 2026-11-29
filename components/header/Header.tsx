@@ -25,18 +25,36 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 z-50 flex h-16 w-full items-center justify-between border-b border-border bg-black px-4 text-white sm:px-6">
-      <Link href="/" className="flex items-center gap-3">
-        <div className="relative h-10 w-10 overflow-hidden rounded-md">
-          <Image
-            src="/logo/siri logo final.jpg"
-            alt="Siri Handicrafts Logo"
-            fill
-            priority
-            sizes="40px"
-            className="object-cover"
-          />
+      <Link
+        href="/"
+        className="group flex items-center gap-3 focus-visible:outline-none sm:gap-3.5"
+      >
+        {/* Gold-Rimmed Logo Emblem */}
+        <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-primary/50 bg-neutral-950 p-0.5 shadow-[0_0_15px_rgba(212,175,55,0.18)] transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_20px_rgba(212,175,55,0.35)] sm:size-11">
+          <div className="relative h-full w-full overflow-hidden rounded-full">
+            <Image
+              src="/logo/siri logo final.jpg"
+              alt="Siri Handicrafts Logo"
+              fill
+              priority
+              sizes="44px"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
         </div>
-        <span className="font-cursive text-xl font-normal tracking-wider text-white sm:text-2xl">
+
+        {/* Subtle Vertical Gold Divider */}
+        <span
+          aria-hidden="true"
+          className="hidden h-6 w-px bg-primary/35 transition-colors duration-300 group-hover:bg-primary/70 sm:block"
+        />
+
+        {/* Unified Samarkan Brand Name */}
+        <span
+          className="py-1 font-samarkan text-2xl leading-none tracking-wide whitespace-nowrap text-white drop-shadow-[0_2px_10px_rgba(212,175,55,0.2)] transition-all duration-300 group-hover:text-primary group-hover:drop-shadow-[0_2px_14px_rgba(212,175,55,0.45)] sm:text-2xl lg:text-3xl"
+          title="Siri Handicrafts"
+          aria-label="Siri Handicrafts"
+        >
           Siri Handicrafts
         </span>
       </Link>
@@ -82,8 +100,25 @@ export default function Header() {
           />
           <DrawerContent className="h-min-[33%] border-neutral-800 bg-neutral-950 text-white">
             <DrawerHeader>
-              <DrawerTitle className="text-left font-cursive text-2xl underline underline-offset-5">
-                Siri Handicrafts
+              <DrawerTitle className="flex items-center gap-3 border-b border-primary/30 pb-3.5 text-left">
+                <span className="relative size-9 shrink-0 overflow-hidden rounded-full border border-primary/50 bg-neutral-950 p-0.5 shadow-[0_0_12px_rgba(212,175,55,0.2)]">
+                  <span className="relative block h-full w-full overflow-hidden rounded-full">
+                    <Image
+                      src="/logo/siri logo final.jpg"
+                      alt="Siri Handicrafts Logo"
+                      fill
+                      sizes="36px"
+                      className="object-cover"
+                    />
+                  </span>
+                </span>
+
+                <span
+                  className="font-samarkan text-2xl tracking-wider whitespace-nowrap text-white"
+                  aria-label="Siri Handicrafts"
+                >
+                  Siri Handicrafts
+                </span>
               </DrawerTitle>
             </DrawerHeader>
             <nav className="flex flex-col gap-4 p-4 text-lg">

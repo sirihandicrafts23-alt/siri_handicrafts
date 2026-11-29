@@ -204,4 +204,8 @@
 @theme inline {
   /* ... your existing variables */
   --font-cursive: var(--font-cursive), cursive;
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --font-cursive: var(--font-cursive), cursive;
+  --font-samarkan: var(--font-samarkan), serif;
 }
