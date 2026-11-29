@@ -17,7 +17,7 @@ const fontMono = Geist_Mono({
 })
 
 const samarkan = localFont({
-  src: "../public/fonts/samarkan.ttf",
+  src: "../fonts/samarkan.ttf",
   variable: "--font-samarkan",
   display: "swap",
 })
