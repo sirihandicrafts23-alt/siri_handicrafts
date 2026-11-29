@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
 import FooterNewsletter from "./newletter/FooterNewsLetter"
+import FooterPolicyBar from "./footerpolicy/FooterPolicy"
 
 export default function Footer() {
   return (
@@ -23,7 +24,9 @@ export default function Footer() {
       <div className="flex w-full flex-col items-center justify-center p-5">
         <FooterNewsletter />
       </div>
-      <div className="flex w-full"></div>
+      <div className="flex w-full flex-col items-center justify-center p-5">
+        <FooterPolicyBar />
+      </div>
     </footer>
   )
 }
