@@ -2,8 +2,6 @@
 
 import DasAvatar from "@/components/das_avatar/DasAvatar"
 import HeroComponent from "@/components/hero/Hero"
-import Link from "next/link"
-import Footer from "@/components/footer"
 
 export default function Page() {
   return (
@@ -21,7 +19,6 @@ export default function Page() {
       <div className="relative z-10 w-full shadow-2xl">
         {/* DasAvatar blurs the fixed hero beneath it */}
         <DasAvatar />
-        <Footer />
       </div>
     </>
   )
