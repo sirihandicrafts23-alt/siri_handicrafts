@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Truck, IndianRupeeIcon, CartonIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { LinkPendingDot } from "../LinkPendingDot"
 
 export default function FooterPolicyBar() {
   return (
@@ -15,28 +16,33 @@ export default function FooterPolicyBar() {
           >
             <Truck className="size-4 text-primary" />
             <span>Shipping Policy</span>
+            <LinkPendingDot />
           </Button>
         </div>
+
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button
             variant="outline"
             nativeButton={false}
             render={<Link prefetch href="/refundpolicy" />}
-            className="w-min-20 h-10 cursor-pointer touch-manipulation gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
+            className="h-10 min-w-20 cursor-pointer touch-manipulation gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
           >
             <IndianRupeeIcon className="size-4 text-primary" />
             <span>Refund Policy</span>
+            <LinkPendingDot />
           </Button>
         </div>
+
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button
             variant="outline"
             nativeButton={false}
             render={<Link prefetch href="/made-to-order-policy" />}
-            className="w-min-20 h-10 cursor-pointer touch-manipulation gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
+            className="h-10 min-w-20 cursor-pointer touch-manipulation gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
           >
             <CartonIcon className="size-4 text-primary" />
             <span>Order Policy</span>
+            <LinkPendingDot />
           </Button>
         </div>
       </div>
