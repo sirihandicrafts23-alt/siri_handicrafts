@@ -1,3 +1,4 @@
+import ContactUs from "@/components/footerpolicy/ContactUs"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -244,6 +245,11 @@ export default function RefundPolicyPage() {
               </p>
             </div>
           </section>
+          <ContactUs
+            title="Refund Policy"
+            whatsappMessage="Hello! Siri handicrafts, I have a question regarding your Refund ploicy, can we get in touch to discuss more on this?"
+            description="Have any additional questions regarding our Refund policy? we are Happy to help."
+          />
         </div>
       </article>
     </main>

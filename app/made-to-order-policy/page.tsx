@@ -1,3 +1,4 @@
+import ContactUs from "@/components/footerpolicy/ContactUs"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -251,6 +252,11 @@ export default function MadeToOrderPolicyPage() {
               </p>
             </div>
           </section>
+          <ContactUs
+            title="Order Policy"
+            whatsappMessage="Hello! Siri handicrafts, I have a question regarding your order ploicy, can we get in touch to discuss more on this?"
+            description="Have any additional questions regarding our order policy? we are Happy to help."
+          />
         </div>
       </article>
     </main>
