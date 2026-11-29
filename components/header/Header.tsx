@@ -51,9 +51,8 @@ export default function Header() {
 
         {/* Unified Samarkan Brand Name */}
         <span
-          className="py-1 font-samarkan text-2xl leading-none tracking-wide whitespace-nowrap text-white drop-shadow-[0_2px_10px_rgba(212,175,55,0.2)] transition-all duration-300 group-hover:text-primary group-hover:drop-shadow-[0_2px_14px_rgba(212,175,55,0.45)] sm:text-2xl lg:text-3xl"
+          className="bg-linear-to-r from-amber-200 via-primary to-amber-400 bg-clip-text font-samarkan text-2xl tracking-wider whitespace-nowrap text-transparent drop-shadow-[0_2px_8px_rgba(212,175,55,0.25)] transition-all duration-300 group-hover:from-amber-100 group-hover:via-amber-300 group-hover:to-primary sm:text-3xl"
           title="Siri Handicrafts"
-          aria-label="Siri Handicrafts"
         >
           Siri Handicrafts
         </span>
@@ -114,8 +113,8 @@ export default function Header() {
                 </span>
 
                 <span
-                  className="font-samarkan text-2xl tracking-wider whitespace-nowrap text-white"
-                  aria-label="Siri Handicrafts"
+                  className="bg-linear-to-r from-amber-200 via-primary to-amber-400 bg-clip-text font-samarkan text-2xl tracking-wider whitespace-nowrap text-transparent drop-shadow-[0_2px_8px_rgba(212,175,55,0.25)] transition-all duration-300 group-hover:from-amber-100 group-hover:via-amber-300 group-hover:to-primary sm:text-3xl"
+                  title="Siri Handicrafts"
                 >
                   Siri Handicrafts
                 </span>
