@@ -59,6 +59,11 @@ export default function Header() {
             </Link>
           </NavigationMenuItem>
           <NavigationMenuItem>
+            <Link href="/contact-us" className="text-white hover:text-primary">
+              Contact
+            </Link>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
             <Link href="/admin" className="text-white hover:text-primary">
               Admin Page
             </Link>
@@ -103,6 +108,15 @@ export default function Header() {
               >
                 About
               </Link>
+
+              <Link
+                href="/contact-us"
+                className="transition-colors hover:text-primary"
+                onClick={handleSlider}
+              >
+                Contact
+              </Link>
+
               <Link
                 href="/admin"
                 className="transition-colors hover:text-primary"
