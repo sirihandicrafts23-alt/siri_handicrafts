@@ -10,8 +10,8 @@ export default function FooterPolicyBar() {
           <Button
             variant="outline"
             nativeButton={false}
-            render={<Link href="/shippingpolicy" />}
-            className="h-10 cursor-pointer gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
+            render={<Link prefetch href="/shippingpolicy" />}
+            className="h-10 cursor-pointer touch-manipulation gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
           >
             <Truck className="size-4 text-primary" />
             <span>Shipping Policy</span>
@@ -21,8 +21,8 @@ export default function FooterPolicyBar() {
           <Button
             variant="outline"
             nativeButton={false}
-            render={<Link href="/refundpolicy" />}
-            className="w-min-20 h-10 cursor-pointer gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
+            render={<Link prefetch href="/refundpolicy" />}
+            className="w-min-20 h-10 cursor-pointer touch-manipulation gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
           >
             <IndianRupeeIcon className="size-4 text-primary" />
             <span>Refund Policy</span>
@@ -32,8 +32,8 @@ export default function FooterPolicyBar() {
           <Button
             variant="outline"
             nativeButton={false}
-            render={<Link href="/made-to-order-policy" />}
-            className="w-min-20 h-10 cursor-pointer gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
+            render={<Link prefetch href="/made-to-order-policy" />}
+            className="w-min-20 h-10 cursor-pointer touch-manipulation gap-2 border-primary/30 bg-neutral-950 px-5 font-serif text-xs font-medium tracking-widest text-foreground uppercase transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
           >
             <CartonIcon className="size-4 text-primary" />
             <span>Order Policy</span>

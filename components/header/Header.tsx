@@ -4,7 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Rows3Icon, X } from "lucide-react"
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import { cn } from "@/lib/utils"
 import {
   NavigationMenu,
@@ -19,6 +19,7 @@ import {
   DrawerTitle,
 } from "../ui/drawer"
 import { Button } from "../ui/button"
+import { LinkPendingDot } from "../LinkPendingDot"
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -37,7 +38,8 @@ export default function Header() {
       {/* Brand Lockup */}
       <Link
         href="/"
-        className="group flex items-center gap-3 focus-visible:outline-none sm:gap-3.5"
+        prefetch={true}
+        className="group flex touch-manipulation items-center gap-3 focus-visible:outline-none sm:gap-3.5"
       >
         <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-primary/50 bg-neutral-950 p-0.5 shadow-[0_0_15px_rgba(212,175,55,0.18)] transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_20px_rgba(212,175,55,0.35)] sm:size-11">
           <div className="relative h-full w-full overflow-hidden rounded-full">
@@ -74,13 +76,15 @@ export default function Header() {
               <NavigationMenuItem key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch
                   className={cn(
-                    "text-sm font-medium tracking-wide transition-colors hover:text-primary",
+                    "touch-manipulation text-sm font-medium tracking-wide transition-colors hover:text-primary",
                     isActive ? "text-primary" : "text-white"
                   )}
                 >
                   {item.label}
                 </Link>
+                <LinkPendingDot />
               </NavigationMenuItem>
             )
           })}
@@ -146,22 +150,25 @@ export default function Header() {
               {NAV_LINKS.map((item) => {
                 const isActive = pathname === item.href
                 return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex items-center justify-between rounded-xl px-4 py-3 font-serif text-sm tracking-widest uppercase transition-all",
-                      isActive
-                        ? "border border-primary/40 bg-primary/15 font-semibold text-primary"
-                        : "text-neutral-200 hover:bg-neutral-900 hover:text-primary"
-                    )}
-                  >
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span className="text-[10px] text-primary">◆</span>
-                    )}
-                  </Link>
+                  <Fragment key={item.href}>
+                    <Link
+                      href={item.href}
+                      prefetch
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "flex touch-manipulation items-center justify-between rounded-xl px-4 py-3 font-serif text-sm tracking-widest uppercase transition-all",
+                        isActive
+                          ? "border border-primary/40 bg-primary/15 font-semibold text-primary"
+                          : "text-neutral-200 hover:bg-neutral-900 hover:text-primary"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="text-[10px] text-primary">◆</span>
+                      )}
+                    </Link>
+                    <LinkPendingDot />
+                  </Fragment>
                 )
               })}
             </nav>

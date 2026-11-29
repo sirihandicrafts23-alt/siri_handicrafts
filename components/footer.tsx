@@ -20,7 +20,8 @@ export default function Footer() {
             aria-label="contact vijay on whatsapp"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-green-600"
+            className="touch-manipulation hover:text-green-600"
+            prefetch
           >
             <p>Srirangam Vijay Mohan</p>
           </Link>
