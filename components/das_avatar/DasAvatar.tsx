@@ -31,9 +31,8 @@ const TRANSACTION_DURATION: number = 3000
 
 function DasAvatar() {
   return (
-    <section className="relative z-10 flex w-full flex-col items-center overflow-hidden bg-black/40 py-12 backdrop-blur-xl">
+    <section className="relative z-10 flex w-full flex-col items-center overflow-hidden bg-black/40 py-12 backdrop-blur-xl sm:px-6 sm:py-16 lg:px-8">
       <TraditionalHeading className="pt-8 pb-12" />
-
       <Carousel
         plugins={[
           Autoplay({

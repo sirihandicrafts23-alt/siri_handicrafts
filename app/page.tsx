@@ -1,7 +1,6 @@
-"use client"
-
 import DasAvatar from "@/components/das_avatar/DasAvatar"
 import HeroComponent from "@/components/hero/Hero"
+import FeaturedBlogSpotlight from "@/components/blog/FeatureBlogSpltlight"
 
 export default function Page() {
   return (
@@ -14,9 +13,11 @@ export default function Page() {
       {/* 1 Viewport Spacer */}
       <div className="pointer-events-none h-dvh w-full" />
 
-      {/* Content wrapper flying OVER the hero (must have solid bg-black) */}
-      {/* Any Additional components only need to be added in below div */}
+      {/* Content wrapper flying OVER the hero */}
       <div className="relative z-10 w-full shadow-2xl">
+        {/* Solid black featured blog section glides cleanly over the fixed hero */}
+        <FeaturedBlogSpotlight />
+
         {/* DasAvatar blurs the fixed hero beneath it */}
         <DasAvatar />
       </div>

@@ -30,7 +30,7 @@ export default function TraditionalHeading({
             </span>
           )}
 
-          <h2 className="font-serif text-xl font-bold tracking-widest text-foreground uppercase sm:text-3xl md:text-4xl">
+          <h2 className="font-serif text-lg font-bold tracking-widest text-foreground uppercase sm:text-2xl md:text-3xl">
             {title}
           </h2>
 
