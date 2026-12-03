@@ -16,6 +16,14 @@ export interface BlogExternalLink {
   sourceName: string
 }
 
+export interface Location {
+  city: string
+  state: string
+  mapurl: string
+  name: string
+  district: string
+}
+
 export interface BlogPost {
   slug: string
   title: string
@@ -30,6 +38,7 @@ export interface BlogPost {
   summary: string
   highlights: string[]
   sections: BlogSection[]
+  location?: Location
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -108,6 +117,13 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
+    location: {
+      city: "Brahmapur",
+      state: "Odisha",
+      name: "Mahamayee Mahila Mahavidyalaya",
+      mapurl: "https://maps.app.goo.gl/t8qtz1f5LZDsTEoL8",
+      district: "Ganjam",
+    },
   },
   // ...keep your remaining blog posts below
 ]

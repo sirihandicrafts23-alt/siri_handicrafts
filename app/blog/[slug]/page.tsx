@@ -8,6 +8,7 @@ import {
   Calendar,
   Clock,
   ExternalLink,
+  MapPin,
   Sparkles,
   Tv,
   User,
@@ -15,6 +16,14 @@ import {
 import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blogData"
 import { LinkPendingDot } from "@/components/LinkPendingDot"
 import ContactUs from "@/components/footerpolicy/ContactUs"
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 interface BlogDetailPageProps {
   params: Promise<{ slug: string }>
@@ -122,7 +131,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           />
         </div>
 
-        {/* Official News Article Callout (Rendered if externalLink is present) */}
+        {/* Official News Article Callout */}
         {post.externalLink && (
           <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-primary/45 bg-linear-to-r from-card via-card to-primary/15 p-5 shadow-lg sm:flex-row sm:items-center sm:px-6">
             <div className="flex items-start gap-3.5 sm:items-center">
@@ -197,7 +206,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           ))}
         </div>
 
-        {/* Event Photo Gallery (2 Additional Pictures) */}
+        {/* Event Photo Gallery */}
         {post.galleryImages && post.galleryImages.length > 0 && (
           <section
             aria-label="Event photographs"
@@ -218,15 +227,79 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   key={photo.src + index}
                   className="group overflow-hidden rounded-xl border border-primary/30 bg-neutral-950 shadow-lg"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 420px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                  <div className="relative aspect-4/3 w-full overflow-hidden bg-black">
+                    <Dialog>
+                      <DialogTrigger
+                        render={
+                          <button
+                            type="button"
+                            className="relative block h-full w-full cursor-zoom-in text-left focus:outline-none"
+                            aria-label={`View full size of ${photo.caption ?? photo.alt}`}
+                          >
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
+                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                          </button>
+                        }
+                      />
+
+                      <DialogContent className="max-w-2xl border border-primary/35 bg-black/95 p-4 text-white shadow-[0_0_40px_rgba(212,175,55,0.15)] sm:max-w-3xl sm:p-6">
+                        <DialogHeader>
+                          <DialogTitle className="pr-6 font-serif text-base leading-relaxed tracking-wide text-foreground sm:text-lg">
+                            {photo.caption ?? post.title}
+                          </DialogTitle>
+                        </DialogHeader>
+
+                        <div className="relative aspect-10/11 max-h-[65vh] w-full overflow-hidden rounded-xl border border-primary/20 bg-neutral-950 sm:max-h-[70vh]">
+                          <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 800px"
+                            className="object-contain"
+                            priority
+                          />
+                        </div>
+
+                        {post.location && (
+                          <DialogFooter className="mt-1 flex flex-col gap-3 rounded-xl border border-primary/25 bg-neutral-950 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
+                            <div className="flex items-start gap-3 text-left sm:items-center">
+                              <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/15 text-primary">
+                                <MapPin className="size-4" />
+                              </span>
+                              <div className="min-w-0">
+                                <p className="font-serif text-xs font-semibold tracking-wide text-foreground sm:text-sm">
+                                  {post.location.name}
+                                </p>
+                                <p className="mt-0.5 text-[11px] tracking-wide text-neutral-400 sm:text-xs">
+                                  {post.location.city}, {post.location.district}{" "}
+                                  •{" "}
+                                  <span className="font-medium text-primary">
+                                    {post.location.state}
+                                  </span>
+                                </p>
+                              </div>
+                            </div>
+
+                            <a
+                              href={post.location.mapurl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex h-9 w-full shrink-0 touch-manipulation items-center justify-center gap-1.5 rounded-full border border-primary/50 bg-primary/15 px-4 font-serif text-[11px] font-semibold tracking-widest text-primary uppercase transition-all hover:bg-primary hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
+                            >
+                              <span>View on Map</span>
+                              <ExternalLink className="size-3" />
+                            </a>
+                          </DialogFooter>
+                        )}
+                      </DialogContent>
+                    </Dialog>
                   </div>
+
                   {photo.caption && (
                     <figcaption className="border-t border-primary/15 px-4 py-3 text-xs leading-relaxed text-neutral-300">
                       {photo.caption}
