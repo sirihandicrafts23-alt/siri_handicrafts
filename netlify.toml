@@ -1,0 +1,5 @@
+[build]
+  # Production deploys the Convex backend and then builds Next.js; previews and
+  # branch deploys only build Next.js against the existing Convex deployment.
+  # See scripts/netlify-build.mjs.
+  command = "node scripts/netlify-build.mjs"
