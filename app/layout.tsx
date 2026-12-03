@@ -27,7 +27,6 @@ const greatVibes = Great_Vibes({
   subsets: ["latin"],
   variable: "--font-cursive",
 })
-// Amruta@23#Artist$
 export const metadata: Metadata = {
   title: "Siri Handicrafts",
   description: "Handcrafted traditional art and wooden reliefs",
